@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07111c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Street Racing 3D"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>Street Racing 3D</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}button,canvas{ -webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none;-webkit-user-select:none!important;user-select:none!important;outline:none!important}button:focus,button:focus-visible,button:active{outline:none!important}::selection{background:transparent;color:inherit}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b13;color:#f3fbff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}#game{position:relative;width:100%;height:100%;overflow:hidden;background:#07111c}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:none;justify-content:space-between;z-index:3;pointer-events:none}.pill{background:#071522d9;border:1px solid #6beaff66;border-radius:13px;padding:8px 12px;font-size:13px;font-weight:900;box-shadow:0 5px 20px #0008}#bonusStatus{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:12px;z-index:4;pointer-events:none;color:#fff;font-size:12px;font-weight:900;text-shadow:0 2px 8px #000;background:#071522c9;border:1px solid #6beaff55;border-radius:10px;padding:7px 10px;display:none}#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;background:#071522e8;border:1px solid #6beaff88;color:#fff;padding:10px 16px;border-radius:14px;font-weight:1000;opacity:0;transition:opacity .2s;text-align:center;white-space:nowrap}#controls{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);display:none;justify-content:space-between;padding:0 20px;z-index:4;pointer-events:none}.pad{width:84px;height:84px;border-radius:22px;border:1px solid #ffffff66;background:#071522bb;color:#fff;font-size:34px;font-weight:900;backdrop-filter:blur(8px);pointer-events:auto;touch-action:none;-webkit-appearance:none;appearance:none;cursor:pointer}.pad:active{background:#29c9e888;transform:scale(.96)}.pad{box-shadow:0 8px 28px #0008;border-width:2px}button{ -webkit-tap-highlight-color:transparent;user-select:none}#music{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:7;border:1px solid #6beaff66;background:#071522dd;color:#c8faff;border-radius:12px;padding:9px 12px;font-weight:900}#cameraMode{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 58px);z-index:7;border:1px solid #6beaff88;background:#071522e8;color:#d9fbff;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:1000;display:none;touch-action:manipulation}.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#06101bdc,#02060ceF);z-index:5;overflow:auto}.panel{width:min(100%,560px);padding:clamp(20px,4vw,34px);border:1px solid #79eaff55;border-radius:28px;background:linear-gradient(145deg,#132b40f2 0%,#091522f5 55%,#07101bf7 100%);box-shadow:0 28px 100px #000d, inset 0 1px #ffffff18;text-align:center;max-height:95%;overflow:auto;backdrop-filter:blur(18px)}.kicker{font-size:10px;letter-spacing:4px;color:#65eaff;font-weight:1000}.logo{font-size:clamp(39px,10vw,62px);font-weight:1000;font-style:italic;letter-spacing:-2px;line-height:.9;margin:12px 0 15px;text-shadow:0 0 30px #26caff66}.logo span{background:linear-gradient(90deg,#5de9ff,#a1ffe1);-webkit-background-clip:text;background-clip:text;color:transparent}.logo span{color:#5de9ff}.desc{font-size:14px;color:#c1d4e0;line-height:1.65;margin:0 auto 18px;max-width:440px}@keyframes missionPulse{0%,100%{box-shadow:0 8px 26px #0005}50%{box-shadow:0 8px 30px #22c9e933}}#dailyCard{animation:missionPulse 3s ease-in-out infinite}.showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 18px}.showcase div{border:1px solid #7ceaff24;background:linear-gradient(145deg,#ffffff0c,#ffffff04);border-radius:14px;padding:12px 7px;color:#9db7c7;font-size:10px;letter-spacing:1px}.showcase b{display:block;color:#eafaff;font-size:12px;margin-bottom:4px}.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid #65eaff44;border-radius:30px;padding:7px 12px;color:#8defff;font-size:10px;font-weight:900;letter-spacing:2px;background:#3dd8f20d}.btn{letter-spacing:.6px}.btn:hover{filter:brightness(1.08)}.small{line-height:1.55}.stats{display:flex;gap:8px;margin:14px 0}.stat{flex:1;background:#ffffff0a;border:1px solid #ffffff18;border-radius:12px;padding:10px 4px;color:#a9c1ce;font-size:10px}.stat b{display:block;color:white;font-size:15px}.btn{width:100%;padding:15px;border:0;border-radius:14px;margin-top:9px;font-size:14px;font-weight:1000;color:#06131b;background:linear-gradient(100deg,#41dff4,#79ffd2);box-shadow:0 8px 25px #31d9e544}.btn.alt{background:#1a3447;color:#dff8ff;border:1px solid #5adcf466;box-shadow:none}.hidden{display:none!important}.preview{height:190px;border-radius:18px;background:radial-gradient(ellipse at 50% 55%,#25647b 0%,#102b3c 42%,#07111b 78%);border:1px solid #67eaff66;margin:14px 0;box-shadow:inset 0 0 35px #39dfff16,0 12px 32px #0005;overflow:hidden}.preview canvas{pointer-events:none}.carname{font-size:23px;font-weight:1000;margin:7px}.price{color:#ffdc75;font-weight:900}.chips{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px}.chip{font-size:10px;border:1px solid #ffffff22;border-radius:20px;padding:6px 9px;color:#c7eaf2}.small{font-size:11px;color:#9fb4c2;margin-top:12px}.rowbtn{display:flex;gap:8px}.rowbtn .btn{flex:1}@media(max-width:520px){.showcase{gap:5px}.showcase div{padding:10px 4px;font-size:9px}.panel{border-radius:22px}.logo{letter-spacing:-1px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body><div id="game">
+<canvas id="view"></canvas><button id="music">♫ МУЗЫКА: ВЫКЛ</button><button id="cameraMode">КАМЕРА: СЗАДИ</button>
+<div id="hud"><div class="pill" id="score">0 м · КРУГ 1/3</div><div class="pill" id="place">ПОЗИЦИЯ 6/6</div><div class="pill" id="wallet">◆ 0</div><div class="pill" id="fps">FPS —</div></div><div id="bonusStatus"></div><div id="dailyRun" style="position:absolute;top:calc(env(safe-area-inset-top) + 98px);left:12px;z-index:4;pointer-events:none;color:#fff;font-size:11px;font-weight:1000;text-shadow:0 2px 8px #000;background:#071522c9;border:1px solid #ffd45b88;border-radius:10px;padding:7px 10px;display:none">★ ВЫЗОВ 0/6</div><div id="toast"></div>
+<div id="controls"><button class="pad" id="left">‹</button><button class="pad" id="right">›</button></div>
+<div class="screen" id="menu"><div class="panel"><div class="eyebrow">✦ ПРЕЗЕНТАЦИОННАЯ ВЕРСИЯ · 2026</div><div class="logo">STREET<br><span>RACING 3D</span></div><p class="desc">Почувствуй атмосферу профессионального автоспорта: мощные GT-машины, формульные болиды, ночной город и борьба за первое место. Выбирай автомобиль, выходи на старт и докажи своё мастерство.</p><div class="showcase"><div><b>120 FPS*</b>плавный рендер</div><div><b>3 ТРАССЫ</b>разные атмосферы</div><div><b>8 АВТО</b>свой стиль</div></div><div id="dailyCard" style="margin:12px 0 14px;padding:13px 15px;border-radius:16px;text-align:left;background:linear-gradient(110deg,#1a3b4c,#102536);border:1px solid #69e8ff66;box-shadow:0 8px 26px #0005"><div style="font-size:10px;letter-spacing:2px;color:#7cecff;font-weight:1000">✦ ЕЖЕДНЕВНЫЙ ВЫЗОВ</div><div style="font-size:15px;font-weight:1000;margin:5px 0">СОБЕРИ 6 МОНЕТ ЗА ЗАЕЗД</div><div id="dailyInfo" style="font-size:11px;color:#c3dce8">Награда: +300 монет · Обновляется каждый день</div></div><button class="btn" id="play">НАЧАТЬ ГОНКУ</button><button class="btn alt" id="trackSelect">ТРАССА: НОЧНОЙ ГОРОД</button><button class="btn alt" id="difficulty">СЛОЖНОСТЬ: СРЕДНЯЯ</button><button class="btn alt" id="openGarage">ГАРАЖ И МАГАЗИН</button><div class="small">Плавный режим до 120 кадров/с на совместимых экранах. Переключай вид сзади и из кабины прямо во время гонки.</div></div></div>
+<div class="screen hidden" id="garage"><div class="panel"><div class="eyebrow">✦ RACING DIVISION</div><div class="logo" style="font-size:38px">ГАРАЖ</div><div class="preview" id="preview"></div><div class="carname" id="carName">NEON GT</div><div class="price" id="carPrice">Бесплатно</div><div class="chips" id="carSpecs"></div><div class="stats"><div class="stat"><b id="coins">0</b>монет</div><div class="stat"><b id="owned">1</b>машин</div></div><button class="btn" id="buy">ВЫБРАТЬ</button><div class="rowbtn"><button class="btn alt" id="prev">‹ НАЗАД</button><button class="btn alt" id="next">ВПЕРЁД ›</button></div><button class="btn alt" id="backMenu">В ГЛАВНОЕ МЕНЮ</button></div></div>
+<div class="screen hidden" id="over"><div class="panel"><div class="eyebrow">✦ ЗАЕЗД ЗАВЕРШЁН</div><div class="logo" id="overTitle">ФИНИШ<span>!</span></div><p class="desc" id="result">Гонка завершена</p><button class="btn" id="again">ЕЩЁ ЗАЕЗД</button><button class="btn alt" id="toMenu">В МЕНЮ</button></div></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+(()=>{
+const canvas=document.querySelector('#view'),game=document.querySelector('#game');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.0));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x071321);scene.fog=new THREE.Fog(0x071321,48,190);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,220);camera.position.set(0,5.35,12.8);camera.lookAt(0,0.15,-12);
+
+scene.add(new THREE.HemisphereLight(0x9bcfff,0x101a29,1.75));const sun=new THREE.DirectionalLight(0xd8efff,1.75);sun.position.set(-8,18,8);sun.castShadow=true;sun.shadow.mapSize.set(384,384);scene.add(sun);
+const mat=(color,metalness=0,roughness=.5)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+// Cockpit camera rig: a modeled dashboard, steering wheel and instrument cluster are attached to the camera.
+let cockpitMode=false;const cockpitRig=new THREE.Group();camera.add(cockpitRig);scene.add(camera);const dashMat=mat(0x101923,.65,.28),dashTrim=mat(0x39d9ef,.75,.22),screenMat=new THREE.MeshStandardMaterial({color:0x071b25,emissive:0x0b9fbd,emissiveIntensity:1.1,metalness:.35,roughness:.2});const dashMesh=new THREE.Mesh(new THREE.BoxGeometry(2.9,.34,.58),dashMat);dashMesh.position.set(0,-.91,-1.55);cockpitRig.add(dashMesh);const dashTop=new THREE.Mesh(new THREE.BoxGeometry(2.65,.045,.12),dashTrim);dashTop.position.set(0,-.72,-1.43);cockpitRig.add(dashTop);const cluster=new THREE.Mesh(new THREE.BoxGeometry(.92,.27,.035),screenMat);cluster.position.set(0,-.66,-1.27);cockpitRig.add(cluster);const wheel=new THREE.Mesh(new THREE.TorusGeometry(.39,.055,12,40),dashMat);wheel.position.set(0,-.79,-1.12);cockpitRig.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.08,20),dashTrim);hub.rotation.x=Math.PI/2;hub.position.set(0,-.79,-1.11);cockpitRig.add(hub);for(let a=0;a<3;a++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.045,.34,.055),dashMat);spoke.position.set(0,-.79,-1.12);spoke.rotation.z=a*Math.PI*2/3;cockpitRig.add(spoke)}cockpitRig.visible=false;
+function applyTrack(){const t=trackThemes[trackIndex];scene.background.setHex(t.sky);scene.fog.color.setHex(t.sky);asphalt.color.setHex(t.road);grass.color.setHex(t.ground);$('trackSelect').textContent='ТРАССА: '+t.name}
+
+const trackThemes=[{name:'НОЧНОЙ ГОРОД',sky:0x071321,road:0x202936,ground:0x101f27,glow:0x32cfff},{name:'ПУСТЫННЫЙ КАНЬОН',sky:0x38251d,road:0x39302b,ground:0x49351f,glow:0xffb45c},{name:'ПРИМОРСКОЕ ШОССЕ',sky:0x123448,road:0x293b43,ground:0x123b37,glow:0x54e7d1}];let trackIndex=0;
+const asphalt=mat(0x182536,.34,.34),lineMat=mat(0xdceaf4,.12,.52),grass=mat(0x0b1722),glass= new THREE.MeshStandardMaterial({color:0x152d40,metalness:.55,roughness:.2}),rubber=mat(0x090d12,.05,.85),rim=mat(0x8fa8b8,.8,.25);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,260),grass);ground.rotation.x=-Math.PI/2;ground.position.set(0,-.12,-80);ground.receiveShadow=true;scene.add(ground);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(14,240),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,0,-75);road.receiveShadow=true;scene.add(road);
+// Wet-night road sheen: restrained reflective streaks keep the racing line readable on mobile GPUs.
+const sheenMat=new THREE.MeshBasicMaterial({color:0x6b9fc4,transparent:true,opacity:.075,depthWrite:false});for(let i=0;i<18;i++){const streak=new THREE.Mesh(new THREE.PlaneGeometry(.035+Math.random()*.11,7+Math.random()*18),sheenMat);streak.rotation.x=-Math.PI/2;streak.position.set((Math.random()-.5)*11,.012,-185+Math.random()*205);scene.add(streak)}
+const edgeGlowMat=new THREE.MeshBasicMaterial({color:0x287da8,transparent:true,opacity:.18});for(let side of [-1,1]){const glow=new THREE.Mesh(new THREE.PlaneGeometry(.055,240),edgeGlowMat);glow.rotation.x=-Math.PI/2;glow.position.set(side*6.95,.014,-75);scene.add(glow)}
+for(let x of [-7.15,7.15]){let rail=new THREE.Mesh(new THREE.BoxGeometry(.18,.45,240),mat(0x526474,.6,.35));rail.position.set(x,.22,-75);scene.add(rail)}
+const dashGroup=new THREE.Group();scene.add(dashGroup);for(let z=-190;z<25;z+=10)for(let x of [-2.33,2.33]){let d=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,4.4),lineMat);d.position.set(x,.025,z);dashGroup.add(d)}
+// Raised shoulders, red-white kerbs and reflective track markers add depth and racing-circuit detail.
+const shoulderMat=mat(0x111923,.15,.8),kerbRed=mat(0xd83242,.1,.55),kerbWhite=mat(0xe8edf0,.1,.65);
+for(let side of [-1,1]){let sh=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,240),shoulderMat);sh.position.set(side*7.55,-.015,-75);scene.add(sh);for(let z=-195;z<25;z+=3.2){let k=new THREE.Mesh(new THREE.BoxGeometry(.52,.16,1.55),Math.floor((z+195)/3.2)%2?kerbRed:kerbWhite);k.position.set(side*6.78,.04,z);scene.add(k)}}
+const scenery=new THREE.Group();scene.add(scenery);
+for(let z=-205;z<28;z+=14){for(let side of [-1,1]){let post=new THREE.Mesh(new THREE.BoxGeometry(.12,.85,.12),mat(0x9db4c2,.55,.3));post.position.set(side*8.35,.42,z);scenery.add(post);let reflector=new THREE.Mesh(new THREE.BoxGeometry(.16,.18,.05),new THREE.MeshStandardMaterial({color:0xffd36a,emissive:0xff9d22,emissiveIntensity:1.5}));reflector.position.set(side*8.35,.76,z);scenery.add(reflector)}}
+// city blocks with lit windows
+const buildings=[];for(let side of [-1,1])for(let i=0;i<23;i++){let h=5+Math.random()*18,w=3+Math.random()*5,depth=5+Math.random()*9;let b=new THREE.Group();let body=new THREE.Mesh(new THREE.BoxGeometry(w,h,depth),mat([0x17283a,0x1b3043,0x26364a,0x142331][i%4],.25,.65));body.position.y=h/2;b.add(body);let winMat=new THREE.MeshStandardMaterial({color:0x75dfff,emissive:0x1a8dbb,emissiveIntensity:Math.random()*1.5+.5});for(let yy=1.5;yy<h-1;yy+=2.3)for(let xx=-w/2+.7;xx<w/2-.4;xx+=1.25){let win=new THREE.Mesh(new THREE.PlaneGeometry(.48,.8),winMat);win.position.set(xx,yy,depth/2+.012);b.add(win)}// Turn the inward-facing facade toward the circuit on both sides of the street.
+ b.position.set(side*(11+Math.random()*9),0,-i*10-10);if(side>0)b.rotation.y=Math.PI;
+ const trimMat=mat(0x30485d,.55,.38);for(let xx of [-w/2,w/2]){let pil=new THREE.Mesh(new THREE.BoxGeometry(.09,h,.09),trimMat);pil.position.set(xx,h/2,depth/2+.035);b.add(pil)}
+ // Extra windows on the long inward side give the skyline depth as it scrolls past.
+ const sideWinMat=new THREE.MeshStandardMaterial({color:0x9be7ff,emissive:0x268db9,emissiveIntensity:.8,roughness:.28});
+ for(let yy=1.7;yy<h-1;yy+=2.45)for(let zz=-depth/2+.8;zz<depth/2-.4;zz+=1.55){let win2=new THREE.PlaneGeometry(.48,.78);let wm=new THREE.Mesh(win2,sideWinMat);wm.rotation.y=Math.PI/2;wm.position.set(-w/2-.012,yy,zz);b.add(wm)}
+ scene.add(b);buildings.push(b)}
+// City sidewalks and compact street trees echo the boulevard in the reference scene.
+const sidewalkMat=mat(0x273646,.18,.78),treeTrunk=mat(0x283746,.1,.85),leafMats=[mat(0x102d35,.05,.92),mat(0x143b42,.05,.9),mat(0x1b4650,.05,.88)];
+const cityTrees=[];for(let side of [-1,1]){const walk=new THREE.Mesh(new THREE.BoxGeometry(2.35,.12,240),sidewalkMat);walk.position.set(side*9.15,-.035,-75);scene.add(walk);for(let z=-185;z<24;z+=31){const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.19,2.0,7),treeTrunk);trunk.position.y=1;tree.add(trunk);for(let n=0;n<3;n++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05-n*.12,1),leafMats[n]);crown.position.set((n-1)*.16,2.05+n*.43,0);crown.scale.set(1.0,.9,1.0);tree.add(crown)}tree.position.set(side*9.65,0,z);scene.add(tree);cityTrees.push(tree)}}
+// street lamps
+const lamps=[];for(let z=-190;z<30;z+=18)for(let side of [-1,1]){let g=new THREE.Group();let pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,5,8),mat(0x43576a,.6,.4));pole.position.y=2.5;g.add(pole);let arm=new THREE.Mesh(new THREE.BoxGeometry(1.5,.09,.09),mat(0x526c7d,.6,.4));arm.position.set(side*.65,4.8,0);g.add(arm);let lampColor=side<0?0x69dfff:0xff8ad5;let bulb=new THREE.PointLight(lampColor,2.4,22);bulb.position.set(side*1.25,4.65,0);g.add(bulb);const head=new THREE.Mesh(new THREE.BoxGeometry(.62,.12,.28),new THREE.MeshBasicMaterial({color:lampColor}));head.position.set(side*1.25,4.62,0);g.add(head);const pool=new THREE.Mesh(new THREE.PlaneGeometry(3.8,8),new THREE.MeshBasicMaterial({color:lampColor,transparent:true,opacity:.045,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.set(-side*1.8,.018,0);g.add(pool);g.position.set(side*8,0,z);scene.add(g);lamps.push(g)}
+const carDefs=[{name:'LADA GRANTA SPORT',color:0x1268ff,price:0,speed:1.12,shape:8},{name:'CRIMSON MUSCLE',color:0xe6384d,price:180,speed:1.08,shape:1},{name:'VIPER HYPER',color:0x9b68ed,price:350,speed:1.17,shape:2},{name:'STORM GT',color:0xe5e9ed,price:600,speed:1.23,shape:0},{name:'NIGHT HUNTER',color:0x202a37,price:900,speed:1.3,shape:2},{name:'FORMULA R',color:0xff352f,price:1200,speed:1.36,shape:3},{name:'FORMULA BLUE',color:0x247dff,price:1500,speed:1.4,shape:3},{name:'TRACK SPEC',color:0xffc12f,price:1800,speed:1.45,shape:2}];let coins=0,owned=new Set([0]),selected=0,viewing=0;
+// Save garage progress locally on this device, including when installed as a home-screen app.
+try{const saved=JSON.parse(localStorage.getItem('streetRacing3D.save.v1')||'null');if(saved){coins=Math.max(0,Number(saved.coins)||0);owned=new Set([0,...(Array.isArray(saved.owned)?saved.owned.filter(n=>Number.isInteger(n)&&n>=0&&n<carDefs.length):[])]);selected=owned.has(saved.selected)?saved.selected:0;}}catch(e){}
+function saveProgress(){try{localStorage.setItem('streetRacing3D.save.v1',JSON.stringify({coins,owned:[...owned],selected}));}catch(e){}}
+function makeCar(def,scale=1){
+ const root=new THREE.Group();root.scale.setScalar(scale);
+ const shape=def.shape??0, paint=mat(def.color,.82,.2), dark=mat(0x101821,.5,.27), carbon=mat(0x080d13,.35,.36);
+ const glassMat=new THREE.MeshStandardMaterial({color:0x102a3b,metalness:.7,roughness:.13}),light=new THREE.MeshStandardMaterial({color:0xe8fbff,emissive:0x73dfff,emissiveIntensity:2}),tailMat=new THREE.MeshStandardMaterial({color:0xff243f,emissive:0xc40022,emissiveIntensity:1.6});
+ const add=(geo,material,x,y,z,rx=0,ry=0,rz=0)=>{let m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;root.add(m);return m};
+ const bodyLen=shape===1?4.25:shape===3?4.8:shape===2?4.35:shape===4?4.55:shape===5?4.45:shape===6?4.72:shape===7?4.35:shape===8?4.6:4.1, bodyW=shape===1?2.05:shape===3?1.35:shape===4?2.12:shape===5?1.92:shape===6?2.04:shape===7?1.98:shape===8?2.02:1.95;
+ if(shape===8){
+   // LADA Granta Sport: compact four-door sedan proportions, rounded stamped bodywork and recognisable front/rear details.
+   const smoothShell=(stations,material,radial=48)=>{
+     const samples=88,verts=[],indices=[];
+     for(let i=0;i<=samples;i++){
+       const u=i/samples*(stations.length-1),k=Math.min(stations.length-2,Math.floor(u)),t=u-k;
+       const s0=stations[Math.max(0,k-1)],s1=stations[k],s2=stations[k+1],s3=stations[Math.min(stations.length-1,k+2)];
+       const vals=[];
+       for(let c=0;c<4;c++){const p0=s0[c],p1=s1[c],p2=s2[c],p3=s3[c],t2=t*t,t3=t2*t;vals.push(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3));}
+       const [z,w,cy,h]=vals;
+       for(let j=0;j<=radial;j++){const a=j/radial*Math.PI*2;verts.push(Math.cos(a)*w,cy+Math.sin(a)*h,z);}
+     }
+     for(let i=0;i<samples;i++)for(let j=0;j<radial;j++){const a=i*(radial+1)+j,b=a+radial+1;indices.push(a,a+1,b,b,a+1,b+1);}
+     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(indices);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh;
+   };
+   const chrome=mat(0xb8c5ce,.9,.2),rubberTrim=mat(0x080d12,.3,.55),grille=mat(0x080d13,.18,.48),glass=glassMat;
+   // Main sedan shell: short front overhang, raised cabin, four-door midsection and distinct boot.
+   smoothShell([[-2.34,.10,.61,.10],[-2.25,.58,.64,.22],[-2.02,.86,.66,.31],[-1.62,.99,.67,.36],[-1.05,1.015,.68,.38],[-.35,1.02,.68,.38],[.55,1.025,.68,.38],[1.28,1.01,.67,.37],[1.78,.94,.65,.33],[2.12,.82,.63,.29],[2.28,.48,.61,.18],[2.32,.08,.60,.08]],paint);
+   // Granta's upright four-door greenhouse and separate boot roofline.
+   smoothShell([[-1.28,.18,.96,.08],[-1.12,.52,1.02,.23],[-.82,.68,1.10,.34],[-.38,.70,1.13,.36],[.48,.69,1.13,.36],[.86,.65,1.10,.33],[1.12,.53,1.02,.25],[1.22,.16,.96,.08]],glass,40);
+   // Painted roof crown and subtle roof rails/antenna.
+   smoothShell([[-.72,.10,1.445,.035],[-.48,.48,1.465,.055],[.34,.49,1.465,.055],[.62,.36,1.44,.04],[.72,.08,1.42,.025]],paint,32);
+   // Front fascia: wide black Granta Sport grille, lower intake and splitters.
+   add(new THREE.BoxGeometry(1.42,.25,.075),grille,0,.59,-2.285);
+   add(new THREE.BoxGeometry(1.08,.07,.035),chrome,0,.72,-2.30);
+   for(let k=0;k<5;k++)add(new THREE.BoxGeometry(1.20,.018,.025),carbon,0,.51+k*.035,-2.31);
+   add(new THREE.BoxGeometry(1.92,.10,.36),carbon,0,.43,-2.23);
+   add(new THREE.BoxGeometry(.48,.10,.07),grille,0,.48,-2.31);
+   // Angular swept headlamp housings with bright LED strips and round fog lamps.
+   const headMat=new THREE.MeshStandardMaterial({color:0xeafaff,emissive:0x9bdfff,emissiveIntensity:2.3,metalness:.2,roughness:.18});
+   for(let side of [-1,1]){
+     const lamp=add(new THREE.BoxGeometry(.49,.13,.09),headMat,side*.72,.82,-2.235,0,0,side*.16);lamp.scale.set(.98,.78,1);
+     add(new THREE.BoxGeometry(.24,.055,.035),chrome,side*.72,.76,-2.29,0,0,side*.16);
+     add(new THREE.CylinderGeometry(.075,.075,.055,24),headMat,side*.78,.51,-2.28,Math.PI/2,0,0);
+     // Mirrors, window pillars, door glass divisions and door handles.
+     add(new THREE.SphereGeometry(.13,18,12),paint,side*.78,1.12,-.63).scale.set(1,.62,1.35);
+     add(new THREE.BoxGeometry(.035,.30,.045),rubberTrim,side*.675,1.18,-.68);
+     add(new THREE.BoxGeometry(.035,.29,.045),rubberTrim,side*.675,1.18,.16);
+     add(new THREE.BoxGeometry(.035,.26,.045),rubberTrim,side*.64,1.15,.78);
+     add(new THREE.BoxGeometry(.035,.22,.045),rubberTrim,side*.61,1.12,1.02);
+     add(new THREE.BoxGeometry(.12,.025,.045),chrome,side*1.005,.78,.20);
+     add(new THREE.BoxGeometry(.045,.025,.78),chrome,side*1.01,.70,.30);
+     // Sport side skirts and rounded wheel-arch lips.
+     add(new THREE.BoxGeometry(.13,.12,2.35),carbon,side*.99,.43,.02);
+     for(const wz of [-1.43,1.43]){const arch=add(new THREE.TorusGeometry(.46,.045,10,48),carbon,side*.985,.49,wz,0,Math.PI/2,0);arch.scale.set(1,1.04,1);}
+   }
+   // Front bonnet creases and a subtle raised centre power bulge.
+   for(let side of [-1,1]){const crease=add(new THREE.CylinderGeometry(.012,.018,1.05,10),chrome,side*.48,.91,-1.48,Math.PI/2,0,0);crease.scale.z=.12;}
+   add(new THREE.BoxGeometry(.42,.045,.72),paint,0,.91,-1.55);
+   // Rear boot, Granta's tall outer lamp clusters, red LED signatures and registration plate.
+   add(new THREE.BoxGeometry(1.50,.045,.035),carbon,0,.91,2.17);
+   const rearLED=new THREE.MeshStandardMaterial({color:0xff2947,emissive:0xe9002b,emissiveIntensity:2.8,roughness:.2});
+   for(let side of [-1,1]){
+     add(new THREE.BoxGeometry(.22,.42,.10),tailMat,side*.82,.82,2.19,0,0,side*.10);
+     add(new THREE.BoxGeometry(.105,.32,.045),rearLED,side*.84,.83,2.255,0,0,side*.10);
+     add(new THREE.BoxGeometry(.12,.10,.05),rearLED,side*.78,.59,2.25);
+     add(new THREE.BoxGeometry(.44,.16,.06),carbon,side*.72,.49,2.22);
+   }
+   add(new THREE.BoxGeometry(.70,.22,.045),carbon,0,.66,2.24);
+   add(new THREE.BoxGeometry(.52,.105,.025),chrome,0,.67,2.27);
+   add(new THREE.BoxGeometry(1.88,.17,.12),carbon,0,.48,2.19);
+   add(new THREE.BoxGeometry(1.94,.075,.34),carbon,0,.39,2.10);
+   for(let x of [-.58,.58]){add(new THREE.CylinderGeometry(.085,.085,.13,24),chrome,x,.48,2.29,Math.PI/2,0,0);add(new THREE.CylinderGeometry(.058,.058,.018,24),grille,x,.48,2.36,Math.PI/2,0,0);}
+   // Compact body-colour trunk lip spoiler, unmistakably a road-going Granta Sport.
+   add(new THREE.BoxGeometry(1.56,.075,.22),paint,0,1.04,1.92);
+   for(let side of [-1,1])add(new THREE.BoxGeometry(.10,.12,.13),carbon,side*.59,1.00,1.92);
+   // Small oval Lada-style badge and SPORT side graphics.
+   const badge=add(new THREE.TorusGeometry(.105,.025,8,28),chrome,0,.86,2.30,0,0,0);badge.scale.set(1.25,.72,1);
+   add(new THREE.BoxGeometry(.36,.035,.025),chrome,0,.92,2.31);
+   for(let side of [-1,1]){add(new THREE.BoxGeometry(.38,.025,.025),chrome,side*.74,.72,-2.30);add(new THREE.BoxGeometry(.22,.035,.03),paint,side*.98,.54,.82);}
+   // Rear glass defroster lines and a shark-fin antenna.
+   for(let k=0;k<5;k++)add(new THREE.BoxGeometry(1.02,.008,.012),chrome,0,1.02+k*.025,1.48);
+   add(new THREE.ConeGeometry(.055,.18,8),carbon,0,1.50,.45);
+ }else if(shape===3){
+   // Open-wheel single-seater: narrow monocoque, pointed nose, exposed wheels and two wings.
+   add(new THREE.BoxGeometry(.88,.34,2.55),paint,0,.68,.05);
+   add(new THREE.ConeGeometry(.48,2.25,4),paint,0,.67,-2.15,Math.PI/2,0,0);
+   add(new THREE.BoxGeometry(.92,.16,1.15),paint,0,.7,1.45);
+   add(new THREE.SphereGeometry(.48,20,14),glassMat,0,1.03,.15,0,0,0).scale.set(1,.7,1.05);
+   add(new THREE.BoxGeometry(2.55,.13,.52),carbon,0,.48,-3.05);
+   add(new THREE.BoxGeometry(2.25,.16,.58),paint,0,1.16,2.02);
+   for(let x of [-.78,.78]){add(new THREE.BoxGeometry(.52,.35,1.5),paint,x,.57,.25);add(new THREE.BoxGeometry(.09,.48,.12),carbon,x,.87,1.82)}
+   add(new THREE.CylinderGeometry(.045,.045,.55,10),carbon,0,1.55,.18);
+ }else if(shape===4){
+   // APEX GT3: continuous rounded bodywork with flowing roof and integrated aero.
+   const smoothShell=(stations,material,radial=48)=>{
+     const samples=96, verts=[],indices=[];
+     const interp=(a,b,t)=>a+(b-a)*t;
+     for(let i=0;i<=samples;i++){
+       const u=i/samples*(stations.length-1),k=Math.min(stations.length-2,Math.floor(u)),t=u-k;
+       const s0=stations[Math.max(0,k-1)],s1=stations[k],s2=stations[k+1],s3=stations[Math.min(stations.length-1,k+2)];
+       const vals=[];
+       for(let c=0;c<4;c++){
+         const p0=s0[c],p1=s1[c],p2=s2[c],p3=s3[c];
+         const t2=t*t,t3=t2*t;
+         vals.push(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3));
+       }
+       const [z,w,cy,h]=vals;
+       for(let j=0;j<=radial;j++){
+         const a=j/radial*Math.PI*2, cs=Math.cos(a),sn=Math.sin(a);
+         const x=cs*w, y=cy+sn*h;
+         verts.push(x,y,z);
+       }
+     }
+     for(let i=0;i<samples;i++)for(let j=0;j<radial;j++){
+       const a=i*(radial+1)+j,b=a+radial+1;
+       indices.push(a,a+1,b,b,a+1,b+1);
+     }
+     const g=new THREE.BufferGeometry();
+     g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+     g.setIndex(indices);g.computeVertexNormals();
+     const mesh=new THREE.Mesh(g,material);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh;
+   };
+   // Main shell: wide shoulders, low nose, raised rear haunches and softly rounded ends.
+   smoothShell([[-2.34,.12,.59,.12],[-2.22,.62,.64,.23],[-1.92,.91,.67,.32],[-1.45,1.04,.69,.38],[-.85,1.07,.70,.40],[0,1.055,.70,.40],[.85,1.08,.69,.40],[1.48,1.04,.67,.37],[1.98,.91,.64,.31],[2.24,.58,.61,.22],[2.32,.12,.59,.10]],paint);
+   // Curved panoramic canopy, flush to the body rather than a stack of blocks.
+   smoothShell([[-1.24,.16,.98,.08],[-1.03,.48,1.02,.23],[-.72,.70,1.09,.34],[-.25,.75,1.13,.39],[.42,.74,1.13,.38],[.86,.66,1.08,.32],[1.13,.40,1.00,.20],[1.22,.12,.96,.07]],glassMat,40);
+   const metal=mat(0x9fb3c2,.88,.2),black=mat(0x080d14,.42,.3),carbonFiber=mat(0x111820,.62,.3);
+   // Sculpted hood creases and low front splitter.
+   for(const x of [-.48,.48]){
+     const crease=add(new THREE.CylinderGeometry(.012,.018,1.18,10),metal,x,.91,-1.48,Math.PI/2,0,0);crease.scale.z=.18;
+   }
+   add(new THREE.BoxGeometry(1.96,.10,.34),carbonFiber,0,.43,-2.22);
+   add(new THREE.BoxGeometry(1.56,.16,.08),black,0,.60,-2.30);
+   for(const x of [-1,1]){
+     // Tapered LED headlamps and side mirrors.
+     const lamp=add(new THREE.BoxGeometry(.46,.075,.10),light,x*.70,.79,-2.18,0,0,x*.16);
+     lamp.scale.x=.9;
+     add(new THREE.SphereGeometry(.13,18,12),paint,x*.94,1.00,-.48).scale.set(1,.62,1.35);
+     // Side skirts and sculpted fender lips around each wheel.
+     add(new THREE.CapsuleGeometry(.075,.95,5,12),carbonFiber,x*1.015,.48,0,0,0,Math.PI/2);
+     for(const wz of [-1.48,1.48]){
+       const arch=add(new THREE.TorusGeometry(.49,.055,12,48),paint,x*1.00,.50,wz,0,Math.PI/2,0);
+       arch.scale.set(1,1.08,1);
+     }
+     add(new THREE.BoxGeometry(.06,.025,.82),metal,x*1.01,.72,.15);
+   }
+   // Rear GT bumper, diffuser, vents and four round metal exhaust tips.
+   add(new THREE.BoxGeometry(1.92,.22,.12),carbonFiber,0,.55,2.20);
+   add(new THREE.BoxGeometry(1.48,.12,.08),black,0,.49,2.28);
+   for(let x of [-.58,-.29,.29,.58]){
+     add(new THREE.CylinderGeometry(.105,.105,.16,24),metal,x,.52,2.31,Math.PI/2,0,0);
+     add(new THREE.CylinderGeometry(.072,.072,.018,24),black,x,.52,2.40,Math.PI/2,0,0);
+   }
+   const rearLamp=new THREE.MeshStandardMaterial({color:0xff2547,emissive:0xff0928,emissiveIntensity:2.8});
+   for(let x of [-.78,-.48,.48,.78]){
+     const led=add(new THREE.TorusGeometry(.115,.032,10,32),rearLamp,x,.84,2.27,0,0,0);
+     add(new THREE.CircleGeometry(.075,24),black,x,.84,2.285);
+   }
+   add(new THREE.BoxGeometry(1.5,.10,.22),carbonFiber,0,.38,2.06);
+   for(let x of [-.58,-.30,0,.30,.58])add(new THREE.BoxGeometry(.045,.18,.42),black,x,.31,2.02);
+   // Large GT wing with curved-looking supports, mounted above the rear deck.
+   for(let x of [-.72,.72])add(new THREE.CapsuleGeometry(.045,.42,5,12),carbonFiber,x,1.15,1.78);
+   add(new THREE.BoxGeometry(2.38,.105,.38),carbonFiber,0,1.39,1.82);
+   add(new THREE.BoxGeometry(2.20,.025,.045),metal,0,1.45,1.65);
+   // Roof intake and race details.
+   add(new THREE.SphereGeometry(.28,24,16),carbonFiber,0,1.48,.08).scale.set(1,.32,1.35);
+   add(new THREE.BoxGeometry(.48,.035,.48),black,0,1.55,.08);
+   for(let x of [-.58,-.42,.42,.58])for(let z of [-1.38,-1.18])add(new THREE.BoxGeometry(.055,.018,.14),black,x,.94,z);
+   // Door handles and subtle lower side aero.
+   for(let x of [-1,1]){
+     add(new THREE.BoxGeometry(.12,.025,.045),metal,x*1.055,.78,.28);
+     add(new THREE.BoxGeometry(.20,.045,.42),carbonFiber,x*1.02,.42,.85);
+   }
+ }else{
+   // Smooth sculpted body shell: rounded cross-sections replace the old stacked boxes.
+   const shell=(sections,material,segments=28)=>{const verts=[],indices=[];for(let i=0;i<sections.length;i++){const [z,w,cy,ry]=sections[i];for(let j=0;j<=segments;j++){const a=(j/segments)*Math.PI*2;verts.push(Math.cos(a)*w,cy+Math.sin(a)*ry,z)}}for(let i=0;i<sections.length-1;i++)for(let j=0;j<segments;j++){const a=i*(segments+1)+j,b=a+segments+1;indices.push(a,a+1,b,b,a+1,b+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(indices);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh};
+   const w=bodyW/2;const low=shape===1?-.02:0;
+   shell([[-2.3,w*.58,.62,.22],[-2.02,w*.88,.66,.34],[-1.55,w,.69,.39],[-.8,w*1.02,.69,.4],[.55,w*.98,.68,.39],[1.45,w*.9,.67,.34],[2.05,w*.72,.64,.28],[2.25,w*.52,.62,.2]],paint);
+   // Distinct sloping roof/canopy profiles by vehicle class.
+   const cabW=shape===1?.82:shape===2?.72:shape===5?.70:shape===6?.66:shape===7?.78:.75, cabH=shape===2||shape===6?.25:shape===1?.34:shape===7?.39:.32;
+   shell([[-1.12,.42,.98,.12],[-.82,cabW,.99,cabH*.72],[-.35,cabW*1.02,1.08,cabH],[.38,cabW*.98,1.08,cabH],[.88,cabW*.78,.99,cabH*.72],[1.12,.36,.94,.1]],glassMat,24);
+   // Windscreen and rear glass trim, low front nose and rear deck highlights.
+   add(new THREE.BoxGeometry(1.18,.035,.075),light,0,1.22,-.78,-.34);
+   add(new THREE.BoxGeometry(1.12,.03,.075),glassMat,0,1.2,.91,.32);
+   add(new THREE.BoxGeometry(bodyW*.92,.055,.72),paint,0,.91,-1.48);
+   add(new THREE.BoxGeometry(bodyW*.9,.05,.62),paint,0,.9,1.53);
+   // Front splitter, diffuser, side skirts and sculpted wheel arches.
+   add(new THREE.BoxGeometry(bodyW*1.08,.1,.42),carbon,0,.47,-bodyLen/2-.12);
+   add(new THREE.BoxGeometry(bodyW*.98,.16,.34),carbon,0,.48,bodyLen/2-.02);
+   for(let x of [-1,1]){add(new THREE.BoxGeometry(.13,.17,bodyLen*.7),carbon,x*(bodyW/2-.02),.52,0);}
+   for(let x of [-.68,.68]){add(new THREE.BoxGeometry(.44,.12,.07),light,x,.84,-bodyLen/2-.025);add(new THREE.BoxGeometry(.48,.12,.07),tailMat,x,.83,bodyLen/2+.025)}
+   // Sculpted front/rear fascia, grille, intake slats, mirrors, side glass and door details.
+   add(new THREE.BoxGeometry(bodyW*.78,.19,.10),carbon,0,.57,-2.27);
+   add(new THREE.BoxGeometry(bodyW*.42,.12,.055),dark,0,.63,-2.325);
+   for(let k=0;k<5;k++)add(new THREE.BoxGeometry(bodyW*.38,.018,.018),mat(0x8397a6,.65,.3),0,.59+k*.025,-2.36);
+   for(let x of [-1,1]){add(new THREE.BoxGeometry(.32,.095,.055),light,x*.68,.82,-2.27);add(new THREE.BoxGeometry(.3,.075,.06),tailMat,x*.68,.82,2.23);add(new THREE.BoxGeometry(.16,.12,.28),paint,x*.83,1.02,-.48,0,0,x*.18);add(new THREE.BoxGeometry(.045,.025,1.18),carbon,x*(bodyW/2+.015),.78,.15);add(new THREE.BoxGeometry(.055,.018,.24),light,x*(bodyW/2+.025),.79,.45);add(new THREE.BoxGeometry(.05,.025,.18),carbon,x*(bodyW/2+.04),.77,.92)}
+   // Subtle hood creases and rear diffuser fins.
+   for(let x of [-1,1]){add(new THREE.BoxGeometry(.025,.018,1.05),mat(0xffffff,.45,.35),x*.48,.895,-1.42,0,0,0);add(new THREE.BoxGeometry(.07,.12,.38),carbon,x*.42,.43,2.08)}
+   if(shape===1){for(let x of [-1,1])add(new THREE.BoxGeometry(.22,.24,2.8),paint,x*1.02,.72,0);add(new THREE.BoxGeometry(.58,.12,.5),carbon,0,1.1,-1.3)}
+   if(shape===4){
+     // Player's dedicated GT race conversion: wide fenders, deep splitter, vents and large aero wing.
+     for(let x of [-1,1]){add(new THREE.BoxGeometry(.34,.22,1.25),paint,x*1.02,.83,-1.12);add(new THREE.BoxGeometry(.16,.28,.75),carbon,x*1.04,.63,-1.05);add(new THREE.BoxGeometry(.2,.22,1.15),paint,x*1.02,.82,1.15);add(new THREE.BoxGeometry(.16,.18,.8),carbon,x*1.05,.58,.95);}
+     add(new THREE.BoxGeometry(1.45,.09,.78),carbon,0,.96,-1.55);add(new THREE.BoxGeometry(.34,.035,.58),dark,-.48,1.035,-1.5);add(new THREE.BoxGeometry(.34,.035,.58),dark,.48,1.035,-1.5);
+     add(new THREE.BoxGeometry(2.45,.12,.48),carbon,0,1.42,1.78);for(let x of [-.83,.83])add(new THREE.BoxGeometry(.09,.45,.12),carbon,x,1.2,1.78);
+     add(new THREE.BoxGeometry(2.25,.13,.58),carbon,0,.42,-2.28);
+     for(let x of [-1,1]){add(new THREE.BoxGeometry(.12,.1,.48),light,x*.83,.78,-2.18);add(new THREE.BoxGeometry(.18,.12,.58),tailMat,x*.83,.78,2.25);}
+     add(new THREE.BoxGeometry(.58,.16,.65),paint,0,1.56,.05);
+     // Signature APEX GT3 package: vivid racing livery, roof intake, louvers and race aero.
+     const stripeMat=new THREE.MeshStandardMaterial({color:0xeafaff,metalness:.35,roughness:.25,emissive:0x164b72,emissiveIntensity:.22});
+     const accentMat=new THREE.MeshStandardMaterial({color:0xff6b35,metalness:.55,roughness:.24,emissive:0x7a1d08,emissiveIntensity:.25});
+     for(let x of [-.34,.34]){add(new THREE.BoxGeometry(.105,.035,1.62),stripeMat,x,.925,-1.25);add(new THREE.BoxGeometry(.07,.035,.9),accentMat,x,.925,.92)}
+     // Deep front canards and splitter end plates.
+     for(let x of [-1,1]){add(new THREE.BoxGeometry(.42,.075,.55),carbon,x*1.12,.43,-2.2);add(new THREE.BoxGeometry(.075,.28,.46),carbon,x*1.19,.52,-2.18)}
+     // Rear diffuser fins and a high GT wing with visible uprights.
+     for(let x of [-.52,-.18,.18,.52])add(new THREE.BoxGeometry(.055,.16,.72),carbon,x,.35,2.03);
+     add(new THREE.BoxGeometry(2.62,.105,.34),stripeMat,0,1.49,1.83);
+     add(new THREE.BoxGeometry(.44,.22,.52),carbon,0,1.28,-.05);
+     add(new THREE.BoxGeometry(.82,.07,.28),accentMat,0,1.405,-.08);
+     // Hood vents, side gills and a central race number panel.
+     for(let x of [-.58,-.42,.42,.58])for(let z of [-1.45,-1.25])add(new THREE.BoxGeometry(.07,.025,.16),carbon,x,.93,z);
+     add(new THREE.BoxGeometry(.42,.026,.46),stripeMat,0,.935,-1.47);
+     add(new THREE.BoxGeometry(.045,.025,.58),accentMat,0,.95,-1.48);
+     for(let x of [-1,1]){for(let z of [-.35,-.1,.15])add(new THREE.BoxGeometry(.035,.11,.12),stripeMat,x*1.075,.72,z);add(new THREE.BoxGeometry(.2,.045,.62),accentMat,x*1.02,.95,.55)}
+     // Signature GT3 rear: deep bumper, full-width light bar, mesh vents and four flush exhaust tips.
+     const rearGlow=new THREE.MeshStandardMaterial({color:0xff173c,emissive:0xff082b,emissiveIntensity:2.8,roughness:.22});
+     const ringGlow=new THREE.MeshStandardMaterial({color:0xff2346,emissive:0xff082b,emissiveIntensity:3.2,roughness:.2});for(let x of [-.78,-.43,.43,.78]){const led=new THREE.Mesh(new THREE.TorusGeometry(.135,.035,10,28),ringGlow);led.position.set(x,.86,2.365);root.add(led);const core=new THREE.Mesh(new THREE.CircleGeometry(.088,24),dark);core.position.set(x,.86,2.37);root.add(core)}
+     const exhaustMat=new THREE.MeshStandardMaterial({color:0x8795a1,metalness:.92,roughness:.18});
+     add(new THREE.BoxGeometry(1.92,.26,.13),carbon,0,.69,2.27);
+     add(new THREE.BoxGeometry(1.28,.12,.045),dark,0,.72,2.345);
+     for(let x of [-1,1]){
+       add(new THREE.BoxGeometry(.53,.16,.055),carbon,x*.72,.88,2.31);
+       add(new THREE.BoxGeometry(.44,.055,.025),rearGlow,x*.72,.89,2.345);
+       add(new THREE.BoxGeometry(.12,.07,.035),rearGlow,x*.92,.89,2.35);
+       add(new THREE.BoxGeometry(.38,.12,.08),carbon,x*1.03,.64,2.24);
+       for(let k=0;k<2;k++){
+         const pipe=add(new THREE.CylinderGeometry(.095,.095,.17,20),exhaustMat,x*(.68+k*.28),.52,2.35,Math.PI/2,0,0);
+         pipe.scale.set(1,1,.78);
+         add(new THREE.CylinderGeometry(.064,.064,.018,20),dark,x*(.68+k*.28),.52,2.445,Math.PI/2,0,0);
+       }
+       // Rear quarter-panel cooling gills and sculpted wheel-arch lip.
+       for(let k=0;k<3;k++)add(new THREE.BoxGeometry(.035,.14,.22),carbon,x*1.045,.78,.72+k*.18);
+       for(const wz of [-1.62,1.62]){const arch=add(new THREE.TorusGeometry(.49,.045,8,36),carbon,x*(bodyW/2-.005),.49,wz,0,Math.PI/2,0);arch.scale.set(1,1.08,1);}
+     }
+     // Center diffuser, vertical fins, tow hook and race number panel.
+     add(new THREE.BoxGeometry(1.42,.12,.24),carbon,0,.43,2.22);
+     for(let x of [-.58,-.3,0,.3,.58])add(new THREE.BoxGeometry(.045,.18,.52),carbon,x,.36,2.04);
+     add(new THREE.BoxGeometry(.34,.12,.025),stripeMat,0,.98,2.34);
+     add(new THREE.BoxGeometry(.08,.18,.08),accentMat,0,.48,2.37);
+     // Roof-mounted intake and compact racing mirrors.
+     add(new THREE.BoxGeometry(.48,.13,.42),carbon,0,1.48,.08);
+     add(new THREE.BoxGeometry(.26,.045,.22),dark,0,1.56,.08);
+     for(let x of [-1,1]){
+       add(new THREE.BoxGeometry(.24,.12,.32),carbon,x*1.02,1.02,-.52,0,0,x*.12);
+       add(new THREE.BoxGeometry(.18,.035,.18),stripeMat,x*1.04,1.06,-.52,0,0,x*.12);
+       // Front canard endplates and a layered splitter finish.
+       add(new THREE.BoxGeometry(.48,.055,.48),carbon,x*1.12,.39,-2.28,0,0,x*.08);
+     }
+   }
+   if(shape===2){add(new THREE.BoxGeometry(2.2,.09,.5),carbon,0,.49,-bodyLen/2-.25);add(new THREE.BoxGeometry(.45,.12,.42),carbon,0,1.02,-1.3);}
+   // GT/supercar rear wing
+   add(new THREE.BoxGeometry(shape===1?2.0:1.8,.12,.38),carbon,0,1.25,bodyLen/2-.18);
+   for(let x of [-.62,.62])add(new THREE.BoxGeometry(.07,.35,.08),carbon,x,1.08,bodyLen/2-.18);
+ }
+ const wheels=[];
+ let wheelX=shape===3?1.08:shape===8?1.015:bodyW/2-.005;
+ let wheelZ=shape===3?[-1.65,1.72]:shape===4||shape===6?[-1.62,1.62]:shape===5?[-1.48,1.48]:shape===7?[-1.42,1.42]:shape===8?[-1.43,1.43]:[-1.35,1.35];
+ const alloy=mat(shape===3?0xcbd8e2:0x9fb4c5,.92,.2), spokeMat=mat(0xdce8ef,.88,.22), discMat=mat(0x596674,.72,.42), caliperMat=mat(0xe34a36,.45,.3);
+ for(let x of [-1,1])for(let z of wheelZ){
+   const side=x<0?-1:1, wg=new THREE.Group();wg.position.set(x*wheelX,.49,z);
+   const radius=shape===3?.43:((shape===1||shape===4||shape===7)?.45:shape===8?.42:.4);
+   const tire=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.25,40),rubber);tire.rotation.z=Math.PI/2;tire.castShadow=true;wg.add(tire);
+   const disc=new THREE.Mesh(new THREE.CylinderGeometry(radius*.72,radius*.72,.045,32),discMat);disc.rotation.z=Math.PI/2;wg.add(disc);
+   const rimRing=new THREE.Mesh(new THREE.TorusGeometry(radius*.72,.035,8,32),alloy);rimRing.rotation.y=Math.PI/2;rimRing.position.x=side*.145;wg.add(rimRing);
+   // Five short, flush spokes sit on the wheel face instead of sticking out like spikes.
+   for(let k=0;k<5;k++){
+     const spoke=new THREE.Mesh(new THREE.BoxGeometry(.045,.055,radius*1.08),spokeMat);
+     spoke.position.set(side*.151,0,0);spoke.rotation.x=k*Math.PI*2/5;wg.add(spoke);
+   }
+   const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.19,radius*.19,.055,24),alloy);cap.rotation.z=Math.PI/2;cap.position.x=side*.17;wg.add(cap);
+   const caliper=new THREE.Mesh(new THREE.BoxGeometry(.075,radius*.48,.16),caliperMat);caliper.position.set(-side*.105,radius*.25,radius*.45);wg.add(caliper);
+   root.add(wg);wheels.push(wg);
+ }
+ root.userData.wheels=wheels;root.userData.carShape=shape;return root;
+}
+let player=makeCar(carDefs[selected]);player.position.set(0,0,3);scene.add(player);const traffic=[];const coinMeshes=[];const powerups=[];let shield=0,nitro=0,magnet=0,bonusT=5,toastT=0;let state='menu',score=0,speed=24,roadMove=0,targetX=0,steer=0,last=0,spawnT=0,coinT=0,crashT=0,musicOn=false,audio=null,musicNodes=[];let passed=0,raceDistance=900,raceRewarded=false;const opponents=[];let difficulty=1,countdownT=0;
+const $=id=>document.getElementById(id);const menu=$('menu'),garage=$('garage'),over=$('over'),hud=$('hud'),controls=$('controls');
+const dailyGoal=6,dailyReward=300;let dailyCollected=0,dailyKey=new Date().toLocaleDateString('en-CA'),dailyDone=false;try{dailyDone=localStorage.getItem('streetRacing3D.dailyDone')===dailyKey}catch(e){}function refreshDaily(){const info=$('dailyInfo');if(info)info.textContent=dailyDone?'ВЫПОЛНЕНО СЕГОДНЯ ✓ · Новый вызов завтра':'Награда: +'+dailyReward+' монет · '+dailyGoal+' монет за один заезд';}refreshDaily();function updateDailyRun(){const el=$('dailyRun');if(!el)return;el.textContent='★ ВЫЗОВ '+Math.min(dailyCollected,dailyGoal)+'/'+dailyGoal;el.style.display=(state==='run'||state==='countdown')&&!dailyDone?'block':'none';}
+function swapCar(index){scene.remove(player);player=makeCar(carDefs[index]);player.position.set(0,0,3);scene.add(player)}
+function updateGarage(){let d=carDefs[viewing];$('carName').textContent=d.name;$('carPrice').textContent=owned.has(viewing)?(selected===viewing?'ВЫБРАНА':'УЖЕ КУПЛЕНА'):'◆ '+d.price+' МОНЕТ';$('carSpecs').innerHTML=`<span class="chip">МОЩНОСТЬ ${Math.round(d.speed*100)}%</span><span class="chip">3D SPORT</span><span class="chip">${d.shape===8?'LADA SPORT':d.shape===3?'FORMULA':d.shape===1?'MUSCLE':d.shape===4?'GT RACE':d.shape===0?'COUPE':'SUPERCAR'}</span>`;$('coins').textContent=coins;$('owned').textContent=owned.size;$('buy').textContent=owned.has(viewing)?(selected===viewing?'ВЫБРАНА':'ВЫБРАТЬ'): 'КУПИТЬ ЗА '+d.price+' ◆';$('buy').disabled=!owned.has(viewing)&&coins<d.price;$('buy').style.opacity=$('buy').disabled?'.45':'1';renderPreview()}
+let previewRenderer=null,previewScene=null,previewCamera=null,previewCar=null;function renderPreview(){const el=$('preview');if(!previewRenderer){previewRenderer=new THREE.WebGLRenderer({antialias:true,alpha:true});previewRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.0));previewRenderer.setSize(el.clientWidth,el.clientHeight);el.appendChild(previewRenderer.domElement);previewScene=new THREE.Scene();previewScene.background=new THREE.Color(0x071522);previewScene.add(new THREE.HemisphereLight(0xd8f4ff,0x142337,2.15));let l=new THREE.DirectionalLight(0xffffff,2.8);l.position.set(3,6,4);previewScene.add(l);let fill=new THREE.DirectionalLight(0x58cfff,1.35);fill.position.set(-4,2,2);previewScene.add(fill);let rim=new THREE.DirectionalLight(0x8caeff,1.6);rim.position.set(1,3,-5);previewScene.add(rim);previewCamera=new THREE.PerspectiveCamera(30,el.clientWidth/el.clientHeight,.1,50);previewCamera.position.set(3.85,2.35,4.85);previewCamera.lookAt(0,.82,.18)}if(previewCar)previewScene.remove(previewCar);previewCar=makeCar(carDefs[viewing],1.08);previewScene.add(previewCar);previewCar.rotation.y=-.18;previewRenderer.render(previewScene,previewCamera)}
+$('trackSelect').onclick=()=>{trackIndex=(trackIndex+1)%trackThemes.length;applyTrack()};const difficultyNames=['ЛЁГКАЯ','СРЕДНЯЯ','СЛОЖНАЯ'];$('difficulty').onclick=()=>{difficulty=(difficulty+1)%3;$('difficulty').textContent='СЛОЖНОСТЬ: '+difficultyNames[difficulty]};applyTrack();
+$('openGarage').onclick=()=>{menu.classList.add('hidden');garage.classList.remove('hidden');viewing=selected;updateGarage()};$('prev').onclick=()=>{viewing=(viewing+carDefs.length-1)%carDefs.length;updateGarage()};$('next').onclick=()=>{viewing=(viewing+1)%carDefs.length;updateGarage()};$('buy').onclick=()=>{let d=carDefs[viewing];if(!owned.has(viewing)){if(coins<d.price)return;coins-=d.price;owned.add(viewing)}selected=viewing;saveProgress();swapCar(selected);updateGarage()};$('backMenu').onclick=()=>{garage.classList.add('hidden');menu.classList.remove('hidden')};
+function createFinishGate(){const g=new THREE.Group();const frameMat=mat(0xe8f6ff,.45,.3),red=mat(0xff315c,.2,.4);let left=new THREE.Mesh(new THREE.BoxGeometry(.35,5,.35),frameMat);left.position.set(-7,2.5,0);g.add(left);let right=left.clone();right.position.x=7;g.add(right);let top=new THREE.Mesh(new THREE.BoxGeometry(14,.4,.4),frameMat);top.position.y=5;g.add(top);let banner=new THREE.Mesh(new THREE.BoxGeometry(8,1.2,.25),red);banner.position.set(0,4.25,0);g.add(banner);g.position.z=-180;scene.add(g);return g}let finishGate=createFinishGate();
+function createOpponents(){opponents.forEach(o=>scene.remove(o.car));opponents.length=0;const defs=[{name:'BOT GT',color:0xff4d68,shape:0},{name:'BOT MUSCLE',color:0xffc247,shape:1},{name:'BOT HYPER',color:0x8b70ff,shape:2},{name:'BOT GT3 GREEN',color:0x18b86a,shape:4},{name:'BOT TRACK',color:0xe7edf4,shape:2}],lanes=[-4.5,0,4.5,-4.5,4.5],gridZ=[-9,-9,-9,-18,-18];for(let i=0;i<5;i++){let def=defs[i];let car=makeCar(def,.9);let lane=lanes[i];let startZ=gridZ[i];let startProgress=0;let factorSets=[[.70,.76,.82,.86,.91],[.82,.88,.94,.99,1.04],[.94,.99,1.04,1.09,1.14]];let factor=factorSets[difficulty][i]*(.97+Math.random()*.06);let bot={car,progress:startProgress,lane,targetLane:lane,factor,baseFactor:factor,changeIn:1.8+Math.random()*2.8,passed:false,startZ,burst:0,brake:0,skill:.72+Math.random()*.25};car.position.set(lane,0,startZ);car.userData.wheels.forEach(w=>w.rotation.x=0);scene.add(car);opponents.push(bot)}}
+function start(){dailyCollected=0;updateDailyRun();state='countdown';countdownT=3;shield=0;nitro=0;magnet=0;bonusT=5;powerups.forEach(o=>scene.remove(o));powerups.length=0;updateBonus();score=0;passed=0;raceRewarded=false;speed=24*carDefs[selected].speed;targetX=0;steer=0;spawnT=99;coinT=2.5;crashT=0;traffic.forEach(o=>scene.remove(o));traffic.length=0;opponents.forEach(o=>scene.remove(o.car));opponents.length=0;createOpponents();coinMeshes.forEach(o=>scene.remove(o));coinMeshes.length=0;player.position.set(0,0,3);player.rotation.set(0,0,0);finishGate.position.z=-180;menu.classList.add('hidden');garage.classList.add('hidden');over.classList.add('hidden');hud.style.display='flex';controls.style.display='flex';$('cameraMode').style.display='block';$('cameraMode').textContent=cockpitMode?'КАМЕРА: КАБИНА':'КАМЕРА: СЗАДИ';$('score').textContent='0 м · 3 КРУГА';$('place').textContent='ПОЗИЦИЯ 6/6';$('wallet').textContent='◆ '+coins;updateDailyRun();showToast('НА СТАРТЕ!');}
+$('play').onclick=start;$('again').onclick=start;$('toMenu').onclick=()=>{refreshDaily();over.classList.add('hidden');menu.classList.remove('hidden');hud.style.display='none';controls.style.display='none';$('cameraMode').style.display='none';state='menu'};
+$('cameraMode').onclick=()=>{cockpitMode=!cockpitMode;cockpitRig.visible=cockpitMode;$('cameraMode').textContent=cockpitMode?'КАМЕРА: КАБИНА':'КАМЕРА: СЗАДИ';showToast(cockpitMode?'ВИД ИЗ КАБИНЫ':'КАМЕРА СЗАДИ')};
+function spawnTraffic(){let lane=[-4.5,0,4.5][Math.floor(Math.random()*3)],def={name:'traffic',color:[0xffb52e,0x36a0ff,0xe84e67,0xb5c7d5,0x7bd36b][Math.floor(Math.random()*5)],shape:Math.floor(Math.random()*3)};let c=makeCar(def,.9);c.position.set(lane,0,-95-Math.random()*15);c.userData.aiSpeed=.56+Math.random()*.18;c.userData.passed=false;scene.add(c);traffic.push(c)}
+function spawnPowerup(){let types=[{type:'shield',color:0x42dfff},{type:'nitro',color:0xff55c8},{type:'magnet',color:0x7dff85}];let d=types[Math.floor(Math.random()*types.length)];let g=new THREE.Group();let orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.68,1),new THREE.MeshStandardMaterial({color:d.color,metalness:.45,roughness:.2,emissive:d.color,emissiveIntensity:.8}));g.add(orb);let ring=new THREE.Mesh(new THREE.TorusGeometry(.9,.09,8,24),new THREE.MeshStandardMaterial({color:0xffffff,emissive:d.color,emissiveIntensity:.7}));ring.rotation.x=Math.PI/2;g.add(ring);g.position.set([-4.5,0,4.5][Math.floor(Math.random()*3)],1.25,-90);g.userData.type=d.type;scene.add(g);powerups.push(g)}
+function showToast(msg){const el=$('toast');el.textContent=msg;el.style.opacity='1';toastT=1.5}
+function updateBonus(){let a=[];if(shield>0)a.push('🛡 ЩИТ '+Math.ceil(shield)+'с');if(nitro>0)a.push('⚡ НИТРО '+Math.ceil(nitro)+'с');if(magnet>0)a.push('🧲 МАГНИТ '+Math.ceil(magnet)+'с');$('bonusStatus').textContent=a.join('  •  ');$('bonusStatus').style.display=state==='run'&&a.length?'block':'none'}
+function spawnCoin(){let c=new THREE.Mesh(new THREE.TorusGeometry(.48,.13,10,24),new THREE.MeshStandardMaterial({color:0xffd34f,metalness:.8,roughness:.2,emissive:0x8c5300,emissiveIntensity:.5}));c.position.set([-4.5,0,4.5][Math.floor(Math.random()*3)],1.15,-85);c.rotation.x=Math.PI/2;scene.add(c);coinMeshes.push(c)}
+let steerLeft=false,steerRight=false;function steerBy(dir){if(state!=='run')return;targetX=THREE.MathUtils.clamp(targetX+dir*3.0,-5.1,5.1)}function bindSteer(id,dir){const el=$(id);const set=(v)=>{if(dir<0)steerLeft=v;else steerRight=v};const down=e=>{if(state!=='run'&&state!=='countdown')return;e.preventDefault();set(true);};const up=e=>{set(false);};el.addEventListener('pointerdown',down,{passive:false});window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);el.addEventListener('touchstart',e=>{if(state!=='run'&&state!=='countdown')return;e.preventDefault();set(true);},{passive:false});el.addEventListener('touchend',up,{passive:true});el.addEventListener('touchcancel',up,{passive:true});el.addEventListener('contextmenu',e=>e.preventDefault());}bindSteer('left',-1);bindSteer('right',1);let touchX=null;canvas.addEventListener('pointerdown',e=>{touchX=e.clientX});canvas.addEventListener('pointerup',e=>{if(touchX!==null&&state==='run'){let dx=e.clientX-touchX;if(Math.abs(dx)>24)steerBy(dx>0?1:-1)}touchX=null});addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')steerBy(-1);if(e.key==='ArrowRight'||e.key==='d')steerBy(1)});
+function currentPlace(){let ahead=opponents.filter(o=>o.progress>score).length;return 1+ahead}
+function finishRace(){if(state!=='run')return;state='finished';controls.style.display='none';hud.style.display='none';$('dailyRun').style.display='none';$('cameraMode').style.display='none';let place=currentPlace();let reward=place===1?250:place===2?160:place===3?100:50;let challengeBonus=0;if(!dailyDone&&dailyCollected>=dailyGoal){challengeBonus=dailyReward;dailyDone=true;try{localStorage.setItem('streetRacing3D.dailyDone',dailyKey)}catch(e){}refreshDaily()}coins+=reward+challengeBonus;saveProgress();$('overTitle').innerHTML=place===1?'ПОБЕДА<span>!</span>':'ФИНИШ<span>!</span>';$('result').textContent='Финиш! Место: '+place+'/6 · Дистанция: '+Math.floor(score)+' м · Награда: +'+(reward+challengeBonus)+' ◆'+(challengeBonus?' · ЕЖЕДНЕВНЫЙ ВЫЗОВ ВЫПОЛНЕН!':' · Вызов: '+Math.min(dailyCollected,dailyGoal)+'/6 монет');$('over').classList.remove('hidden')}
+function crash(){if(shield>0){shield=0;updateBonus()}showToast('КОНТАКТ · ПРОДОЛЖАЙ ГОНКУ');}
+function update(dt){const today=new Date().toLocaleDateString('en-CA');if(today!==dailyKey){dailyKey=today;dailyCollected=0;try{dailyDone=localStorage.getItem('streetRacing3D.dailyDone')===dailyKey}catch(e){dailyDone=false}refreshDaily();updateDailyRun()}if(state==='countdown'){countdownT-=dt;if(countdownT>2)showToast('3');else if(countdownT>1)showToast('2');else if(countdownT>0)showToast('1');else{state='run';showToast('СТАРТ!');}return}if(state==='run'){if(steerLeft)targetX=THREE.MathUtils.clamp(targetX-dt*5.2,-5.1,5.1);if(steerRight)targetX=THREE.MathUtils.clamp(targetX+dt*5.2,-5.1,5.1);if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity='0'}if(shield>0)shield=Math.max(0,shield-dt);if(nitro>0)nitro=Math.max(0,nitro-dt);if(magnet>0)magnet=Math.max(0,magnet-dt);updateBonus();score+=dt*speed*(nitro>0?1.65:.94);let lap=Math.min(3,Math.floor(score/300)+1);$('score').textContent=Math.floor(score)+' м · КРУГ '+lap+'/3';let place=currentPlace();$('place').textContent='ПОЗИЦИЯ '+place+'/6';$('wallet').textContent='◆ '+coins;if(score>=raceDistance){finishRace();return;}player.position.x=THREE.MathUtils.damp(player.position.x,targetX,7,dt);player.rotation.z=THREE.MathUtils.damp(player.rotation.z,-(targetX-player.position.x)*.14,8,dt);player.rotation.y=THREE.MathUtils.damp(player.rotation.y,(targetX-player.position.x)*.055,7,dt);player.userData.wheels.forEach(w=>w.rotation.x-=dt*speed*(nitro>0?2.5:1.8));roadMove+=dt*speed;dashGroup.children.forEach(d=>{d.position.z+=dt*speed;if(d.position.z>12)d.position.z-=220});buildings.forEach(b=>{b.position.z+=dt*speed*.72;if(b.position.z>20)b.position.z-=230});cityTrees.forEach(tr=>{tr.position.z+=dt*speed*.72;if(tr.position.z>24)tr.position.z-=210});lamps.forEach(l=>{l.position.z+=dt*speed;if(l.position.z>18)l.position.z-=220});finishGate.position.z=3-(raceDistance-score)*.2;
+// AI racers: each opponent has its own pace, lane changes and overtaking logic
+for(let i=0;i<opponents.length;i++){let o=opponents[i];o.changeIn-=dt;o.burst=Math.max(0,o.burst-dt);o.brake=Math.max(0,o.brake-dt);if(o.changeIn<=0){let choices=[-4.5,0,4.5].filter(x=>Math.abs(x-o.lane)>1);o.targetLane=choices[Math.floor(Math.random()*choices.length)];o.changeIn=2.0+Math.random()*3.5;if(Math.random()<o.skill*.38)o.burst=1.1+Math.random()*1.5;}let blocked=false;for(let j=0;j<opponents.length;j++){if(i!==j&&Math.abs(opponents[j].car.position.z-o.car.position.z)<5.5&&Math.abs(opponents[j].car.position.x-o.targetLane)<1.7){blocked=true;o.targetLane=o.lane;o.brake=.45;}}if(Math.abs(o.car.position.z-player.position.z)<5&&Math.abs(o.car.position.x-player.position.x)<1.8){o.targetLane=[-4.5,0,4.5].filter(x=>Math.abs(x-o.lane)>1)[0]??o.lane;}let pace=o.baseFactor+(o.burst>0?.10:0)-(o.brake>0?.22:0);o.progress+=dt*speed*.9*pace;o.lane=THREE.MathUtils.damp(o.lane,o.targetLane,2.2,dt);o.car.position.x=THREE.MathUtils.damp(o.car.position.x,o.lane,3.2,dt);o.car.position.z=o.startZ+(score-o.progress)*.52;o.car.userData.wheels.forEach(w=>w.rotation.x-=dt*speed*.9*pace);if(Math.abs(o.car.position.z-player.position.z)<2.65&&Math.abs(o.car.position.x-player.position.x)<1.9&&(o.hitCooldown||0)<=0){let side=player.position.x<=o.car.position.x?-1:1;player.position.x=THREE.MathUtils.clamp(player.position.x+side*.72,-5.25,5.25);targetX=THREE.MathUtils.clamp(targetX+side*.65,-5.25,5.25);o.car.position.x=THREE.MathUtils.clamp(o.car.position.x-side*.58,-5.25,5.25);o.lane=o.car.position.x;o.targetLane=o.lane;o.brake=.28;o.hitCooldown=.65;showToast('КОНТАКТ · МАШИНЫ УДЕРЖАЛИ КУРС');}if(o.hitCooldown>0)o.hitCooldown-=dt;}
+coinT-=dt;if(coinT<=0){spawnCoin();coinT=2.2}bonusT-=dt;if(bonusT<=0){spawnPowerup();bonusT=8+Math.random()*5}for(let i=coinMeshes.length-1;i>=0;i--){let c=coinMeshes[i];if(magnet>0&&Math.abs(c.position.z-player.position.z)<24)c.position.x=THREE.MathUtils.damp(c.position.x,player.position.x,2.8,dt);c.position.z+=dt*speed;c.rotation.z+=dt*3;if(c.position.z>player.position.z-1&&c.position.z<player.position.z+1&&Math.abs(c.position.x-player.position.x)<1.6){coins+=10;dailyCollected++;if(dailyCollected===dailyGoal&&!dailyDone)showToast('★ ВЫЗОВ ВЫПОЛНЕН! ЗАБЕРИ БОНУС НА ФИНИШЕ');updateDailyRun();saveProgress();scene.remove(c);coinMeshes.splice(i,1);$('wallet').textContent='◆ '+coins}else if(c.position.z>15){scene.remove(c);coinMeshes.splice(i,1)}}for(let i=powerups.length-1;i>=0;i--){let p=powerups[i];p.position.z+=dt*speed;p.rotation.y+=dt*2.8;p.children[1].rotation.z+=dt*2;if(p.position.z>player.position.z-1.4&&p.position.z<player.position.z+1.4&&Math.abs(p.position.x-player.position.x)<1.7){if(p.userData.type==='shield'){shield=9;showToast('🛡 ЩИТ: одна защита от столкновения')}else if(p.userData.type==='nitro'){nitro=6;showToast('⚡ НИТРО: ускорение!')}else{magnet=9;showToast('🧲 МАГНИТ: монеты притягиваются!')}scene.remove(p);powerups.splice(i,1);updateBonus()}else if(p.position.z>15){scene.remove(p);powerups.splice(i,1)}}if(cockpitMode){camera.position.set(player.position.x,player.position.y+1.42,player.position.z+1.12);camera.rotation.set(0,0,0);camera.lookAt(player.position.x+player.rotation.y*.7,1.28,-18);cockpitRig.visible=true;wheel.rotation.z=-player.rotation.z*1.8}else{camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.25,2,dt);camera.position.y=5.35;camera.position.z=12.8;camera.lookAt(player.position.x*.12,.12,-12);cockpitRig.visible=false}}else if(state==='crash'){crashT+=dt;player.rotation.z=THREE.MathUtils.damp(player.rotation.z,Math.PI*1.1,2.3,dt);player.rotation.x=THREE.MathUtils.damp(player.rotation.x,1.1,2,dt);player.position.y=Math.max(0,Math.sin(crashT*5)*.6);player.position.x+=dt*1.4;if(crashT>1.5){state='over';$('overTitle').innerHTML='АВАРИЯ<span>!</span>';$('result').textContent='Ты выбыл из гонки · Пройдено: '+Math.floor(score)+' м';over.classList.remove('hidden');hud.style.display='none'}}}
+let fpsFrames=0,fpsStamp=0,fpsSmooth=60;function animate(t){requestAnimationFrame(animate);let dt=Math.min((t-last)/1000||0,.04);last=t;update(dt);if(state==='run'||state==='crash'){player.userData.wheels.forEach(w=>{if(state==='crash')w.rotation.x-=dt*12})}if(state!=='menu')renderer.render(scene,camera);if(previewRenderer&&previewCar&&!garage.classList.contains('hidden')){previewCar.rotation.y+=dt*.19;previewRenderer.render(previewScene,previewCamera)}fpsFrames++;if(t-fpsStamp>=500){let measured=fpsFrames*1000/(t-fpsStamp);fpsSmooth=fpsSmooth*.55+measured*.45;const el=$('fps');if(el)el.textContent='FPS '+Math.round(fpsSmooth);fpsFrames=0;fpsStamp=t}}requestAnimationFrame(animate);
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(previewRenderer){let el=$('preview');previewRenderer.setSize(el.clientWidth,el.clientHeight);previewCamera.aspect=el.clientWidth/el.clientHeight;previewCamera.updateProjectionMatrix();renderPreview()}}addEventListener('resize',resize);
+let musicTimer=null,musicStep=0;function playNote(freq,duration,when,type='triangle',volume=.045){if(!audio)return;let osc=audio.createOscillator(),gain=audio.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.025);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audio.destination);osc.start(when);osc.stop(when+duration+.03)}function musicTick(){if(!audio||!musicOn)return;let now=audio.currentTime;let melody=[440,523.25,659.25,587.33,523.25,392,440,523.25,493.88,587.33,698.46,659.25,587.33,440,493.88,523.25];let bass=[110,110,146.83,146.83,98,98,130.81,130.81];let n=musicStep%melody.length;playNote(melody[n],.22,now,'triangle',.035);if(musicStep%2===0)playNote(bass[(musicStep/2|0)%bass.length],.34,now,'sine',.055);if(musicStep%4===0)playNote(70,.07,now,'sine',.025);musicStep++}function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'♫ МУЗЫКА: ВКЛ':'♫ МУЗЫКА: ВЫКЛ';try{if(musicOn){audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();musicStep=0;musicTick();stopMusic();musicTimer=setInterval(musicTick,250)}else{stopMusic()}}catch(e){showToast('Звук недоступен в этом браузере')}}
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
